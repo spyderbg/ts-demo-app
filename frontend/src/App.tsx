@@ -55,6 +55,17 @@ function time(value: string) {
     }).format(new Date(value));
 }
 
+function time_date(value: string) {
+    return new Intl.DateTimeFormat(undefined, {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    }).format(new Date(value));
+}
+
 const previewURL = (asset: Asset, revision: string) => `/api/assets/${asset.id}/preview?v=${encodeURIComponent(asset.modifiedAt)}&scan=${encodeURIComponent(revision)}`;
 
 function Status({status}: { status: AssetStatus }) {
@@ -648,7 +659,7 @@ export default function App() {
                             <CheckCheck size={19}/> : activity.action === 'scan' ? <Search size={19}/> :
                                 <Settings2 size={19}/>}</span>
                             <div><strong>{activity.message}</strong>
-                                <p>{time(activity.date)}{activity.bytes !== undefined && ` · ${size(activity.bytes)} copied`}</p>{activity.files.length > 0 &&
+                                <p>{time_date(activity.date)}{activity.bytes !== undefined && ` · ${size(activity.bytes)} copied`}</p>{activity.files.length > 0 &&
                                     <details>
                                         <summary>View {activity.files.length} files</summary>
                                         {activity.files.map(file => <span key={file} className="activity-file"><File
