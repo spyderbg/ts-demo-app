@@ -4,3 +4,4 @@ dist/
 .gda-sync/
 *.log
 test-results/
+.aider*
